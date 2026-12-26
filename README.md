@@ -98,7 +98,7 @@ VEXON MUSIC.
 
 ## Download
 
-**[⬇️ Download Astvion v1.0.0 APK](https://github.com/saha-likhon/Astvion-Store/releases/download/v1.0.0/Astvion-Store-v1.0.0.apk)** · [Website](https://astvionstore.vercel.app)
+**[⬇️ Download Astvion v0.1 APK](https://github.com/saha-likhon/Astvion-Store/releases/download/v0.1/Astvion-Store-v0.1-fixed.apk)** · [Website](https://astvionstore.vercel.app)
 
 
 | | |
