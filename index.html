@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astvion Store — Open-source Android apps, straight from developers</title>
+<meta name="description" content="Astvion Store is a free, open-source Android app store. 613 hand-picked open-source apps, downloaded directly from developers' GitHub releases. No account, no ads, no repacking.">
+<meta name="keywords" content="Astvion Store, android app store, open source app store, alternative app store, F-Droid alternative, open source android apps, free android apps, APK download, GitHub releases, privacy apps, no account app store">
+<meta name="author" content="Rakesh Saha Likhon">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://astvionstore.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Astvion Store">
+<meta property="og:title" content="Astvion Store — Open-source Android apps, straight from developers">
+<meta property="og:description" content="Free open-source Android app store with 613 hand-picked apps. APKs download directly from developers' GitHub releases. No account, no ads, no repacking.">
+<meta property="og:url" content="https://astvionstore.vercel.app/">
+<meta property="og:image" content="https://astvionstore.vercel.app/astvion-icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Astvion Store — Open-source Android apps, straight from developers">
+<meta name="twitter:description" content="613 open-source Android apps, downloaded directly from developers. No account, no ads, no repacking.">
+<meta name="twitter:image" content="https://astvionstore.vercel.app/astvion-icon-512.png">
+<meta name="theme-color" content="#FFF8EE">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Astvion Store","operatingSystem":"Android 7.0+","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Rakesh Saha Likhon"},"description":"Free open-source Android app store with 613 hand-picked open-source apps downloaded directly from developers' GitHub releases. No account, no ads, no repacking.","url":"https://astvionstore.vercel.app/","image":"https://astvionstore.vercel.app/astvion-icon-512.png","license":"https://www.gnu.org/licenses/gpl-3.0.html"}
+</script>
+<link rel="icon" type="image/png" href="astvion-icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8EE; --ink:#2B2440; --muted:#6E6785;
+    --peach:#FFE3D3; --mint:#D8F3E3; --lavender:#E6DEFF; --sky:#D9EEFF; --rose:#FFDFEA;
+    --card:rgba(255,255,255,.62); --line:rgba(43,36,64,.09);
+    --accent:#7C5CFF; --accent-ink:#fff; --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;pointer-events:none}
+  .b1{width:520px;height:520px;background:var(--peach);top:-180px;left:-140px}
+  .b2{width:460px;height:460px;background:var(--lavender);top:22%;right:-180px}
+  .b3{width:420px;height:420px;background:var(--mint);bottom:-160px;left:12%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(255,248,238,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .nav img{width:42px;height:42px;border-radius:12px}
+  .nav .brand{font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+  .nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+  .nav a{color:var(--ink);text-decoration:none;font-weight:500}
+  .nav a:hover{color:var(--accent)}
+  section{padding:72px 0 8px}
+  .hero{text-align:center;padding:84px 0 30px}
+  .hero img.icon{width:128px;height:128px;border-radius:32px;box-shadow:0 24px 50px rgba(124,92,255,.25)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.03em;line-height:1.05;margin:26px 0 14px}
+  .hero h1 .hl{background:linear-gradient(92deg,#FF8A5C,#7C5CFF 55%,#2FBF9B);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 auto 30px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);backdrop-filter:blur(8px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 14px 30px rgba(124,92,255,.32)}
+  .btn.disabled{opacity:.65;cursor:default}
+  .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 26px;backdrop-filter:blur(10px);min-width:150px}
+  .stat b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:.92rem}
+  h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.02em;margin-bottom:10px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;backdrop-filter:blur(10px)}
+  .card .tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:600;margin-bottom:14px}
+  .card h3{font-size:1.12rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.96rem}
+  .t-peach{background:var(--peach)} .t-mint{background:var(--mint)}
+  .t-lav{background:var(--lavender)} .t-sky{background:var(--sky)} .t-rose{background:var(--rose)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  .chip{font:inherit;font-weight:500;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+  .chip span{color:var(--muted);font-size:.85em}
+  .chip.active{background:var(--ink);color:#fff}
+  .chip.active span{color:#cfc9e6}
+  .app{display:flex;gap:14px;align-items:flex-start}
+  .app img{width:56px;height:56px;border-radius:16px;flex:none;background:#fff;object-fit:cover}
+  .app .fallback{width:56px;height:56px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem}
+  .app h3{font-size:1.02rem;line-height:1.25}
+  .app .meta{color:var(--muted);font-size:.85rem;margin:2px 0 6px}
+  .app p{font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .app a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.88rem}
+  .panel{border-radius:28px;padding:40px;border:1px solid var(--line);backdrop-filter:blur(10px)}
+  .panel.peach{background:linear-gradient(135deg,rgba(255,227,211,.85),rgba(255,223,234,.7))}
+  .panel.lav{background:linear-gradient(135deg,rgba(230,222,255,.85),rgba(217,238,255,.7))}
+  .panel p{color:#4A4364;max-width:640px;margin-bottom:22px}
+  ol.steps{margin:0 0 24px 20px;color:#4A4364}
+  ol.steps li{margin-bottom:6px}
+  footer{margin-top:84px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.94rem}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--ink);font-weight:500;text-decoration:none}
+  @media(max-width:640px){.nav nav{display:none}.panel{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<header><div class="wrap nav">
+  <img src="astvion-icon-512.png" alt="Astvion Store icon">
+  <span class="brand">Astvion Store</span>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#catalog">Catalog</a>
+    <a href="#download">Download</a>
+    <a href="#developers">For developers</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <img class="icon" src="astvion-icon-512.png" alt="Astvion Store origami star icon">
+    <h1>Open-source apps,<br><span class="hl">straight from developers.</span></h1>
+    <p class="lead">Astvion Store is a free Android app store for open-source and cleaned apps.
+    Every APK downloads directly from the developer's own GitHub release — no middleman,
+    no repacking, no account, no ads.</p>
+    <div class="cta">
+      <a class="btn primary" href="#download">Get Astvion</a>
+      <a class="btn" href="#catalog">Browse the catalog</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>613</b><span>apps in the catalog</span></div>
+      <div class="stat"><b>15</b><span>categories</span></div>
+      <div class="stat"><b>0</b><span>accounts or ads</span></div>
+      <div class="stat"><b>GPL-3.0</b><span>fully open source</span></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Why Astvion?</h2>
+    <p class="sub">A store that respects you and the developers who make the apps.</p>
+    <div class="grid">
+      <div class="card"><span class="tag t-peach">Direct</span><h3>From the source</h3>
+        <p>APKs come straight from each developer's GitHub releases. Nothing is re-hosted, re-signed or repacked.</p></div>
+      <div class="card"><span class="tag t-mint">Private</span><h3>No account, no tracking</h3>
+        <p>Install and use — no sign-up, no ads, no analytics watching what you download.</p></div>
+      <div class="card"><span class="tag t-lav">Curated</span><h3>Hand-picked catalog</h3>
+        <p>613 open-source and cleaned apps across 15 categories, reviewed before they are listed.</p></div>
+      <div class="card"><span class="tag t-sky">Fresh</span><h3>Always the latest release</h3>
+        <p>Astvion reads each repo's newest release, so updates arrive as soon as developers publish them.</p></div>
+      <div class="card"><span class="tag t-rose">Open</span><h3>Open catalog</h3>
+        <p>The catalog itself lives in a public GitHub repo. Anyone can inspect it — and developers can submit their own apps.</p></div>
+      <div class="card"><span class="tag t-peach">Simple</span><h3>Pastel Glass design</h3>
+        <p>A calm, friendly interface in Space Grotesk — built to feel light on any phone, Android 7 and up.</p></div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <h2>Catalog preview</h2>
+    <p class="sub">A taste of what's inside — 24 of the 613 apps in the store, including
+    Nokshi Keyboard, Nabbo and VEXON MUSIC. Tap a category to filter this preview;
+    the full catalog lives in the app.</p>
+    <div class="chips" id="chips">
+        <button class="chip active" data-cat="All">All <span>24</span></button>
+        <button class="chip" data-cat="Tools">Tools <span>65</span></button>
+        <button class="chip" data-cat="Utility">Utility <span>60</span></button>
+        <button class="chip" data-cat="Privacy">Privacy <span>57</span></button>
+        <button class="chip" data-cat="Social">Social <span>54</span></button>
+        <button class="chip" data-cat="Music">Music <span>51</span></button>
+        <button class="chip" data-cat="Media">Media <span>50</span></button>
+        <button class="chip" data-cat="Productivity">Productivity <span>50</span></button>
+        <button class="chip" data-cat="Development">Development <span>38</span></button>
+        <button class="chip" data-cat="Games">Games <span>37</span></button>
+        <button class="chip" data-cat="Customization">Customization <span>32</span></button>
+        <button class="chip" data-cat="Reading">Reading <span>30</span></button>
+        <button class="chip" data-cat="Health">Health <span>26</span></button>
+        <button class="chip" data-cat="Anime">Anime <span>24</span></button>
+        <button class="chip" data-cat="Browsers">Browsers <span>20</span></button>
+        <button class="chip" data-cat="Education">Education <span>19</span></button>
+    </div>
+    <div class="grid" id="apps"></div>
+    <p class="sub" id="empty" style="display:none;margin-top:18px">No preview apps in this category yet — the full category is in the app.</p>
+  </section>
+
+  <section id="download">
+    <div class="panel peach">
+      <h2>Download Astvion</h2>
+      <p>The first public release is being prepared. Astvion will be a free APK you can
+      sideload on Android 7.0+ — no account needed, ever.</p>
+      <span class="btn disabled" aria-disabled="true">Coming soon</span>
+    </div>
+  </section>
+
+  <section id="developers">
+    <div class="panel lav">
+      <h2>Developers: list your app</h2>
+      <p>Publish your open-source app in Astvion in minutes. Your APKs stay on your own
+      GitHub releases — Astvion only links to them.</p>
+      <ol class="steps">
+        <li>Open Astvion Store → <b>Submit app</b> and fill in your app's details.</li>
+        <li>The app opens a prefilled GitHub issue in the catalog repo — just submit it.</li>
+        <li>After a quick review, your app appears in the store for everyone. No app update needed.</li>
+      </ol>
+      <a class="btn primary" href="https://github.com/saha-likhon/Astvion-Data" target="_blank" rel="noopener">Astvion-Data on GitHub</a>
+      <a class="btn" href="https://github.com/saha-likhon/Astvion-Data/issues/new" target="_blank" rel="noopener">Submit via GitHub issue</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span><b style="color:var(--ink)">Astvion Store</b> — free &amp; open source under GPL-3.0.</span>
+  <span style="margin-left:auto">
+    <a href="https://github.com/saha-likhon/Astvion-Data" target="_blank" rel="noopener">Catalog repo</a> ·
+    <a href="#developers">Submit your app</a> ·
+    <a href="#download">Download</a>
+  </span>
+</div></footer>
+
+<script>
+const APPS = [{"name": "Nokshi Keyboard", "author": "Saha Likhon", "category": "Tools", "description": "Bangla-first keyboard with themes, glide typing and GIF.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/saha-likhon/Nokshi-Keyboard/main/assets/icon.png", "repo": "saha-likhon/Nokshi-Keyboard"}, {"name": "Nabbo", "author": "Saha Likhon", "category": "Tools", "description": "Grab any video. Keep it forever. Video and audio downloader.", "rating": 4.7, "iconUrl": "https://raw.githubusercontent.com/saha-likhon/Nabbo/main/fastlane/metadata/android/en-US/images/icon.png", "repo": "saha-likhon/Nabbo"}, {"name": "VEXON MUSIC", "author": "Saha Likhon", "category": "Music", "description": "Clean music player with equalizer and offline library.", "rating": 4.7, "iconUrl": "https://raw.githubusercontent.com/saha-likhon/VEXON-MUSIC/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "repo": "saha-likhon/VEXON-MUSIC"}, {"name": "Seal", "author": "JunkFood02", "category": "Tools", "description": "Video and audio downloader powered by yt-dlp.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/JunkFood02/Seal/main/fastlane/metadata/android/en-US/images/icon.png", "repo": "JunkFood02/Seal"}, {"name": "CloudStream", "author": "recloudstream", "category": "Media", "description": "Open-source media player framework with extensions.", "rating": 4.6, "iconUrl": "https://raw.githubusercontent.com/recloudstream/cloudstream/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "repo": "recloudstream/cloudstream"}, {"name": "NewPipe", "author": "TeamNewPipe", "category": "Media", "description": "Lightweight streaming front-end, no account needed.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/org.schabi.newpipe/en-US/icon.png", "repo": "TeamNewPipe/NewPipe"}, {"name": "Metrolist", "author": "metrolistgroup", "category": "Music", "description": "Music streaming client with offline cache.", "rating": 4.7, "iconUrl": "https://raw.githubusercontent.com/metrolistgroup/metrolist/main/fastlane/metadata/android/en-US/images/icon.png", "repo": "metrolistgroup/metrolist"}, {"name": "Signal", "author": "signalapp", "category": "Social", "description": "Private messenger with end-to-end encryption.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/signalapp/Signal-Android/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "repo": "signalapp/Signal-Android"}, {"name": "Firefox", "author": "mozilla-mobile", "category": "Browsers", "description": "Fast, private web browser.", "rating": 4.6, "iconUrl": "https://www.mozilla.org/media/img/favicons/firefox/browser/favicon-196x196.png", "repo": "mozilla-mobile/firefox-android"}, {"name": "Aegis Authenticator", "author": "beemdevelopment", "category": "Privacy", "description": "Secure 2FA authenticator with vault backup.", "rating": 4.9, "iconUrl": "https://f-droid.org/repo/com.beemdevelopment.aegis/en-US/icon.png", "repo": "beemdevelopment/Aegis"}, {"name": "Organic Maps", "author": "organicmaps", "category": "Tools", "description": "Offline maps for hiking, cycling and driving.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/app.organicmaps/en-US/icon.png", "repo": "organicmaps/organicmaps"}, {"name": "LocalSend", "author": "localsend", "category": "Tools", "description": "Share files to nearby devices, no internet.", "rating": 4.9, "iconUrl": "https://f-droid.org/repo/org.localsend.localsend_app/en-US/icon.png", "repo": "localsend/localsend"}, {"name": "Lichess", "author": "lichess-org", "category": "Games", "description": "Free online chess, no ads.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/lichess-org/lichobile/master/fastlane/metadata/android/en-US/images/icon.png", "repo": "lichess-org/lichobile"}, {"name": "AntennaPod", "author": "AntennaPod", "category": "Music", "description": "Podcast manager, easy to use and free.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/de.danoeh.antennapod/en-US/icon.png", "repo": "AntennaPod/AntennaPod"}, {"name": "Termux", "author": "termux", "category": "Development", "description": "Terminal emulator and Linux environment.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/com.termux/en-US/icon.png", "repo": "termux/termux-app"}, {"name": "Immich", "author": "immich-app", "category": "Media", "description": "Self-hosted photo backup.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/app.alextran.immich/en-US/icon.png", "repo": "immich-app/immich"}, {"name": "AnkiDroid", "author": "ankidroid", "category": "Education", "description": "Spaced repetition flashcards.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/com.ichi2.anki/en-US/icon.png", "repo": "ankidroid/Anki-Android"}, {"name": "Loop Habit Tracker", "author": "iSoron", "category": "Health", "description": "Build habits with streaks.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/org.isoron.uhabits/en-US/icon.png", "repo": "iSoron/uhabits"}, {"name": "Shattered Pixel Dungeon", "author": "00-Evan", "category": "Games", "description": "Roguelike dungeon crawler.", "rating": 4.8, "iconUrl": "https://f-droid.org/repo/com.shatteredpixel.shatteredpixeldungeon/en-US/icon.png", "repo": "00-Evan/shattered-pixel-dungeon"}, {"name": "Fossify Contacts", "author": "Fossify", "category": "Productivity", "description": "Contacts manager with groups and favorites.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/FossifyOrg/Contacts/HEAD/fastlane/metadata/android/en-US/images/icon.png", "repo": "FossifyOrg/Contacts"}, {"name": "Infinity for Reddit", "author": "Docile-Alligator", "category": "Social", "description": "Feature-rich Reddit client.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/Docile-Alligator/Infinity-For-Reddit/HEAD/fastlane/metadata/android/en-US/images/icon.png", "repo": "Docile-Alligator/Infinity-For-Reddit"}, {"name": "Nostros", "author": "KoalaSat", "category": "Social", "description": "Nostr client.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/KoalaSat/nostros/HEAD/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "repo": "KoalaSat/nostros"}, {"name": "OpenVPN for Android", "author": "schwabe", "category": "Privacy", "description": "OpenVPN client.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/schwabe/ics-openvpn/master/tlsexternalcertprovider/src/main/res/mipmap-xxxhdpi/ic_launcher.png", "repo": "schwabe/ics-openvpn"}, {"name": "Seafile", "author": "haiwen", "category": "Productivity", "description": "Seafile cloud storage client.", "rating": 4.8, "iconUrl": "https://raw.githubusercontent.com/haiwen/seadroid/HEAD/app/src/main/ic_launcher-playstore.png", "repo": "haiwen/seadroid"}];
+const TINTS = ['t-peach','t-mint','t-lav','t-sky','t-rose'];
+const grid = document.getElementById('apps');
+const empty = document.getElementById('empty');
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(cat){
+  const list = APPS.filter(a => cat==='All' || a.category===cat);
+  empty.style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = list.map((a,i) => `
+    <div class="card app">
+      ${a.iconUrl ? `<img src="${esc(a.iconUrl)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\'fallback ${TINTS[i%5]}\'>${esc(a.name[0])}</div>'">`
+                   : `<div class="fallback ${TINTS[i%5]}">${esc(a.name[0])}</div>`}
+      <div>
+        <h3>${esc(a.name)}</h3>
+        <div class="meta">${esc(a.author)} · ${esc(a.category)} · ★ ${a.rating}</div>
+        <p>${esc(a.description)}</p>
+        <a href="https://github.com/${esc(a.repo)}" target="_blank" rel="noopener">GitHub repo →</a>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('chips').addEventListener('click', e => {
+  const btn = e.target.closest('.chip'); if(!btn) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active'); render(btn.dataset.cat);
+});
+render('All');
+</script>
+</body>
+</html>
