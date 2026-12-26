@@ -6,14 +6,14 @@
 
 ### Open-source Android apps, straight from the people who made them.
 
-A free, open-source **alternative app store for Android** with **546 hand-picked
+A free, open-source **alternative app store for Android** with **761 hand-picked
 open-source apps** in 15 categories. Every APK downloads **directly from the
 developer's own GitHub, GitLab or Codeberg release** — no account, no ads,
 no repacking, no middleman.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84.svg)](#download)
-[![Catalog](https://img.shields.io/badge/catalog-546%20apps-f59e0b.svg)](https://github.com/saha-likhon/Astvion-Data)
+[![Catalog](https://img.shields.io/badge/catalog-761%20apps-f59e0b.svg)](https://github.com/saha-likhon/Astvion-Data)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)](#build-from-source)
 [![Account](https://img.shields.io/badge/account-not%20required-brightgreen.svg)](#faq)
 [![Website](https://img.shields.io/badge/website-astvionstore.vercel.app-black.svg)](https://astvionstore.vercel.app)
@@ -40,7 +40,7 @@ Astvion flips that around:
 - **The developer's release is the store shelf.** You get the exact APK the
   developer published, byte for byte.
 - **No account, ever.** Browse, download and install without signing in.
-- **The catalog lives in the open.** All 546 listings sit in a public JSON
+- **The catalog lives in the open.** All 761 listings sit in a public JSON
   file in [Astvion-Data](https://github.com/saha-likhon/Astvion-Data), so
   anyone can inspect, suggest or submit.
 - **New apps need no app update.** Approved submissions flow into the store
@@ -62,7 +62,7 @@ VEXON MUSIC.
 | | Feature | What it does |
 |---|---|---|
 | ⬇️ | **Direct downloads** | APKs come from the developer's own release page, checked by size and SHA-256 digest when one is published |
-| 🗂️ | **546 apps, 15 categories** | Tools, Privacy, Music, Media, Social, Productivity, Customization, Games, Browsers, Reading, Health and more |
+| 🗂️ | **761 apps, 15 categories** | Tools, Privacy, Music, Media, Social, Productivity, Customization, Games, Browsers, Reading, Health and more |
 | ☁️ | **Remote catalog** | Approved apps appear in your store on the next refresh — no Astvion update needed |
 | 🛰️ | **Orbit following** | Follow an app's releases and get an update badge in My Apps when a new version lands |
 | 🛡️ | **Security check** | APK SHA-256, signing certificate and full permission list for every app, before and after install |
