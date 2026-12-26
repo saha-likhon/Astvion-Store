@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Panel — Astvion Store</title>
+<meta name="description" content="Astvion Store developer panel: sign in with Google, manage your apps, see downloads and submission status.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://astvionstore.vercel.app/developer.html">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#FFF8EE;--ink:#2B2440;--muted:#6E6785;--peach:#FFE3D3;--mint:#D8F3E3;
+    --lavender:#E6DEFF;--sky:#D9EEFF;--rose:#FFDFEA;--card:rgba(255,255,255,.66);
+    --line:rgba(43,36,64,.09);--accent:#7C5CFF;--radius:22px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;pointer-events:none}
+  .b1{width:520px;height:520px;background:var(--peach);top:-180px;left:-140px}
+  .b2{width:460px;height:460px;background:var(--lavender);top:22%;right:-180px}
+  .b3{width:420px;height:420px;background:var(--mint);bottom:-160px;left:12%}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(255,248,238,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .brand{font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .nav .sp{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 14px 30px rgba(124,92,255,.32)}
+  .btn.small{padding:8px 16px;font-size:.92rem}
+  main{padding:48px 0 80px}
+  h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;line-height:1.08;margin-bottom:10px}
+  h1 .hl{background:linear-gradient(92deg,#FF8A5C,#7C5CFF 55%,#2FBF9B);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:28px}
+  .panel{border-radius:28px;padding:34px;border:1px solid var(--line);backdrop-filter:blur(10px);background:var(--card)}
+  .panel.peach{background:linear-gradient(135deg,rgba(255,227,211,.85),rgba(255,223,234,.7))}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 26px;backdrop-filter:blur(10px);min-width:150px}
+  .stat b{display:block;font-size:1.7rem;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:.92rem}
+  h2{font-size:1.5rem;letter-spacing:-.02em;margin:38px 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;backdrop-filter:blur(10px);margin-bottom:12px}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .row .grow{flex:1;min-width:180px}
+  .meta{color:var(--muted);font-size:.88rem}
+  .badge{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.8rem;font-weight:600}
+  .ok{background:var(--mint)} .wait{background:var(--peach)} .no{background:var(--rose)} .info{background:var(--sky)}
+  form{display:grid;gap:12px;max-width:560px}
+  label{font-weight:600;font-size:.94rem}
+  input,select,textarea{font:inherit;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--ink);width:100%}
+  .note{font-size:.9rem;color:var(--muted);margin-top:14px;max-width:620px}
+  .hidden{display:none}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:.94rem}
+  footer a{color:var(--ink);font-weight:500;text-decoration:none}
+  @media(max-width:640px){.panel{padding:26px 20px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<header><div class="wrap nav">
+  <a class="brand" href="index.html">Astvion Store</a>
+  <div class="sp">
+    <span class="meta" id="who"></span>
+    <button class="btn small hidden" id="logoutBtn">Sign out</button>
+    <a class="btn small" href="index.html">Back to store</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h1>Developer <span class="hl">panel</span></h1>
+  <p class="sub">Your apps, your downloads, your submission status — in one place.
+  Normal users can use the store with Gmail login or without any login. Developers must sign in with Gmail to use this panel.</p>
+
+  <!-- Signed out -->
+  <section class="panel peach" id="loginCard">
+    <h2 style="margin-top:0">Sign in to continue</h2>
+    <p class="sub" style="margin-bottom:20px">Use the Google account you publish with.
+    We only read your name, email and profile photo — nothing else.</p>
+    <button class="btn primary" id="loginBtn">Continue with Google</button>
+    <p class="note" id="demoNote"></p>
+  </section>
+
+  <!-- Signed in -->
+  <section id="dash" class="hidden">
+    <div class="stats">
+      <div class="stat"><b id="stApps">0</b><span>your apps</span></div>
+      <div class="stat"><b id="stDownloads">0</b><span>total downloads</span></div>
+      <div class="stat"><b id="stPending">0</b><span>pending reviews</span></div>
+      <div class="stat"><b id="stApproved">0</b><span>approved</span></div>
+    </div>
+
+    <h2>My apps</h2>
+    <div id="myApps"></div>
+
+    <h2>Submit a new app</h2>
+    <div class="card">
+      <form id="submitForm">
+        <div><label for="fName">App name</label><input id="fName" required placeholder="My App"></div>
+        <div><label for="fRepo">GitHub repo (owner/repo)</label><input id="fRepo" required placeholder="you/my-app"></div>
+        <div><label for="fCat">Category</label>
+          <select id="fCat"><option>Tools</option><option>Music</option><option>Media</option>
+          <option>Utility</option><option>Privacy</option><option>Social</option>
+          <option>Productivity</option><option>Games</option><option>Customization</option>
+          <option>Reading</option><option>Health</option><option>Education</option>
+          <option>Browsers</option><option>Development</option><option>Anime</option></select></div>
+        <div><label for="fDesc">Short description</label>
+          <textarea id="fDesc" rows="3" placeholder="What does your app do?"></textarea></div>
+        <button class="btn primary" type="submit">Submit for review</button>
+        <p class="meta">Reviewed by hand. Approved apps appear in the store with no app update needed.
+        Your APKs stay on your own GitHub releases.</p>
+      </form>
+    </div>
+
+    <h2>Submission status</h2>
+    <div id="mySubs"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <b style="color:var(--ink)">Astvion Store</b> — free &amp; open source under GPL-3.0. ·
+  <a href="index.html">Store</a> · <a href="https://github.com/saha-likhon/Astvion-Data" target="_blank" rel="noopener">Catalog repo</a>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== Supabase config — fill after project setup (see DEVELOPER-PANEL-PLAN.md) =====
+   Owner: sahalikhon.official@gmail.com · backup admin: encore.bd26@gmail.com
+   Anon key is publishable (RLS-protected). NEVER put the service_role key here. */
+const SUPABASE_URL = "https://axdacmszlbkkmuiexqtw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_QUtKKb-cz_Rt_46X4kDXkg_hZ8R0yYZ"; // publishable key (RLS-protected)
+const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+const sb = DEMO ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const badge = st => st === 'approved' ? '<span class="badge ok">Approved</span>'
+  : st === 'rejected' ? '<span class="badge no">Rejected</span>'
+  : '<span class="badge wait">In review</span>';
+
+const DEMO_APPS = [
+  {app_name:'Nokshi Keyboard', repo:'saha-likhon/Nokshi-Keyboard', status:'approved', downloads:1284},
+  {app_name:'Nabbo', repo:'saha-likhon/Nabbo', status:'approved', downloads:862},
+  {app_name:'My New App', repo:'you/my-new-app', status:'pending', downloads:0},
+];
+const DEMO_SUBS = [
+  {app_name:'My New App', repo:'you/my-new-app', status:'pending', reviewer_note:''},
+];
+
+function render(apps, subs){
+  $('stApps').textContent = apps.length;
+  $('stDownloads').textContent = apps.reduce((n,a)=>n+(a.downloads||0),0).toLocaleString();
+  $('stPending').textContent = subs.filter(s=>s.status==='pending').length;
+  $('stApproved').textContent = apps.filter(a=>a.status==='approved').length;
+  $('myApps').innerHTML = apps.length ? apps.map(a => `
+    <div class="card"><div class="row">
+      <div class="grow"><b>${esc(a.app_name)}</b>
+        <div class="meta">${esc(a.repo)} · ${(a.downloads||0).toLocaleString()} downloads via Astvion</div></div>
+      ${badge(a.status)}
+    </div></div>`).join('')
+    : '<div class="card">No apps yet — submit your first app below.</div>';
+  $('mySubs').innerHTML = subs.length ? subs.map(s => `
+    <div class="card"><div class="row">
+      <div class="grow"><b>${esc(s.app_name)}</b>
+        <div class="meta">${esc(s.repo)}${s.reviewer_note ? ' · ' + esc(s.reviewer_note) : ''}</div></div>
+      ${badge(s.status)}
+    </div></div>`).join('')
+    : '<div class="card">No submissions yet.</div>';
+}
+
+function showDash(userLabel){
+  $('loginCard').classList.add('hidden');
+  $('dash').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('who').textContent = userLabel || '';
+}
+
+async function loadReal(user){
+  const [{data:apps}, {data:subs}, {data:counts}] = await Promise.all([
+    sb.from('developer_apps').select('*').eq('owner', user.id).order('created_at'),
+    sb.from('submissions').select('*').eq('owner', user.id).order('created_at', {ascending:false}),
+    sb.rpc('get_download_counts'),
+  ]);
+  const byId = Object.fromEntries((counts||[]).map(c=>[c.catalog_app_id, c.downloads]));
+  render((apps||[]).map(a=>({...a, downloads: byId[a.catalog_app_id] || 0})), subs || []);
+}
+
+$('loginBtn').addEventListener('click', async () => {
+  if (DEMO) { showDash('Demo developer'); render(DEMO_APPS, DEMO_SUBS); return; }
+  await sb.auth.signInWithOAuth({ provider:'google',
+    options:{ redirectTo: location.origin + location.pathname } });
+});
+$('logoutBtn').addEventListener('click', async () => {
+  if (sb) await sb.auth.signOut();
+  location.reload();
+});
+$('submitForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const payload = { app_name:$('fName').value.trim(), repo:$('fRepo').value.trim(),
+    category:$('fCat').value, description:$('fDesc').value.trim() };
+  if (DEMO) {
+    DEMO_SUBS.unshift({...payload, status:'pending', reviewer_note:''});
+    DEMO_APPS.push({...payload, status:'pending', downloads:0});
+    render(DEMO_APPS, DEMO_SUBS); e.target.reset();
+    alert('Demo mode: submission added locally. Connect Supabase to go live.');
+    return;
+  }
+  const {data:{user}} = await sb.auth.getUser();
+  const {error} = await sb.from('submissions').insert({owner:user.id, ...payload});
+  if (error) { alert('Could not submit: ' + error.message); return; }
+  e.target.reset(); loadReal(user);
+});
+
+if (DEMO) {
+  $('demoNote').textContent =
+    'Preview mode: Supabase is not connected yet, so the button opens a demo dashboard with sample data.';
+} else {
+  sb.auth.getSession().then(async ({data:{session}}) => {
+    if (session?.user) {
+      showDash(session.user.email); // never trust user_metadata for identity/roles
+      loadReal(session.user);
+    }
+  });
+}
+</script>
+</body>
+</html>
