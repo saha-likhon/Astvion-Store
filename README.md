@@ -48,8 +48,7 @@ Astvion flips that around:
 
 Inside you will find music players, privacy tools, browsers, keyboards,
 video downloaders, games, readers and more — including
-[Nokshi Keyboard](https://github.com/saha-likhon/Nokshi-Keyboard), Nabbo and
-VEXON MUSIC.
+[Nokshi Keyboard](https://github.com/saha-likhon/Nokshi-Keyboard), Nabbo.
 
 ## Screenshots
 
