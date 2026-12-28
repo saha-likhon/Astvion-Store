@@ -97,7 +97,7 @@ video downloaders, games, readers and more — including
 
 ## Download
 
-**[⬇️ Download Astvion v0.1.1 APK](https://github.com/saha-likhon/Astvion-Store/releases/download/v0.1.1/Astvion-Store-v0.1.1.apk)** · [Website](https://astvionstore.vercel.app)
+**[⬇️ Download Astvion v0.1.2 APK](https://github.com/saha-likhon/Astvion-Store/releases/download/v0.1.2/Astvion-Store-v0.1.2.apk)** · [Website](https://astvionstore.vercel.app)
 
 
 | | |
