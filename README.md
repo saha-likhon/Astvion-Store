@@ -6,14 +6,14 @@
 
 ### Open-source Android apps, straight from the people who made them.
 
-A free, open-source **alternative app store for Android** with **2,096 hand-picked
+A free, open-source **alternative app store for Android** with **2,237 verified
 open-source apps** in 15 categories. Every APK downloads **directly from the
 developer's own GitHub, GitLab or Codeberg release** — no account, no ads,
 no repacking, no middleman.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-3ddc84.svg)](#download)
-[![Catalog](https://img.shields.io/badge/catalog-2,096%20apps-f59e0b.svg)](https://github.com/saha-likhon/Astvion-Data)
+[![Catalog](https://img.shields.io/badge/catalog-2,237%20apps-f59e0b.svg)](https://github.com/saha-likhon/Astvion-Data)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7f52ff.svg)](#build-from-source)
 [![Account](https://img.shields.io/badge/account-not%20required-brightgreen.svg)](#faq)
 [![Website](https://img.shields.io/badge/website-astvionstore.vercel.app-black.svg)](https://astvionstore.vercel.app)
@@ -40,11 +40,12 @@ Astvion flips that around:
 - **The developer's release is the store shelf.** You get the exact APK the
   developer published, byte for byte.
 - **No account, ever.** Browse, download and install without signing in.
-- **The catalog lives in the open.** All 2,096 listings sit in a public JSON
+- **The catalog lives in the open.** All 2,237 listings sit in a public JSON
   file in [Astvion-Data](https://github.com/saha-likhon/Astvion-Data), so
   anyone can inspect, suggest or submit.
 - **New apps need no app update.** Approved submissions flow into the store
-  through the remote catalog automatically.
+  through the remote catalog automatically, and the catalog syncs every
+  6 hours with newly verified open-source apps.
 
 Inside you will find music players, privacy tools, browsers, keyboards,
 video downloaders, games, readers and more — including
@@ -61,17 +62,38 @@ video downloaders, games, readers and more — including
 | | Feature | What it does |
 |---|---|---|
 | ⬇️ | **Direct downloads** | APKs come from the developer's own release page, checked by size and SHA-256 digest when one is published |
-| 🗂️ | **2,096 apps, 15 categories** | Tools, Privacy, Music, Media, Social, Productivity, Customization, Games, Browsers, Reading, Health and more |
+| 🗂️ | **2,237 apps, 15 categories** | Tools, Privacy, Music, Media, Social, Productivity, Customization, Games, Browsers, Reading, Health and more |
 | ☁️ | **Remote catalog** | Approved apps appear in your store on the next refresh — no Astvion update needed |
 | 🛰️ | **Orbit following** | Follow an app's releases and get an update badge in My Apps when a new version lands |
 | 🛡️ | **Security check** | APK SHA-256, signing certificate and full permission list for every app, before and after install |
 | ✦ | **AI search** | Type what you need — "private chat app", "video download" — and matching apps are ranked on-device, no cloud key |
 | 🎨 | **Pastel Glass design** | Cream canvas, pastel cards, floating glass dock, Space Grotesk type, Light / Dusk / Dark / OLED themes with pastel palettes |
 | 🏆 | **XP, badges, wishlist** | Earn XP for installs and follows, keep a wishlist, and track downloads and updates in My Apps |
-| 🔧 | **Installer options** | System installer, Shizuku silent-install toggle, wireless ADB setup, and installing APK files already on your phone |
+| 🔧 | **Installer options** | System installer, real Shizuku and Wireless ADB silent install, split-APK (XAPK/APKS/APKM) support, and installing APK files already on your phone |
 | 🔍 | **Guardian & Sentinel** | Review permissions of installed catalog apps and scan certificates and sensitive permissions |
 | 💾 | **Backup & restore** | Export XP, follows, wishlist and settings as JSON; restore them on any phone |
 | 🚫 | **No account, no ads, no tracking** | Everything works signed-out; the optional profile never leaves your device |
+
+### New in v0.1.3
+
+1. **Wireless ADB silent install** — pair once (Android 11+) and install without the system dialog.
+2. **Shizuku silent install** — silent installs through Shizuku when it is running.
+3. **Background auto-update checks** — Astvion checks for updates in the background and notifies you.
+4. **Orbit GitLab / Codeberg sources** — follow apps hosted on GitLab and Codeberg, not only GitHub.
+5. **Guardian** — scan installed apps for risky permissions.
+6. **Sentinel** — check installed APK hashes against a known-bad list.
+7. **Sweep / Janitor cache cleaner** — clear Astvion's cache and leftover APKs, manually or daily.
+8. **VirusTotal scan** — optional scan-before-install with your own VirusTotal API key.
+9. **AI chat** — ask for app ideas with your own API key (OpenAI-compatible or Gemini).
+10. **Leaderboard, badges and quests** — XP, levels and 17 badges earned from real use.
+11. **Wrapped** — a monthly recap of what you installed and explored.
+12. **Double dock** — two swipeable docks you can arrange yourself.
+13. **Event sounds** — small sounds for installs and other events.
+14. **Bundles** — create and share collections of apps.
+15. **Split APK install** — install XAPK, APKS and APKM bundles in one session.
+16. **Version channels** — Stable, Beta and Alpha channels in version history.
+17. **Guide page** — built-in help for every feature.
+18. **Cloud backup** — back up and restore your Astvion data to a file you control.
 
 ## How it works
 
@@ -92,12 +114,12 @@ video downloaders, games, readers and more — including
    never from an Astvion server. Astvion hosts no APKs.
 3. **Verify** — download size and SHA-256 digest are checked when the
    developer publishes them; the package name is read from the APK itself.
-4. **Install** — Android's own installer (or Shizuku, if you enable it)
+4. **Install** — Android's own installer (or Shizuku / Wireless ADB silent install, if you enable it)
    installs the app. Updates are flagged by Orbit when developers ship them.
 
 ## Download
 
-**[⬇️ Download Astvion v0.1.2 APK](https://github.com/saha-likhon/Astvion-Store/releases/download/v0.1.2/Astvion-Store-v0.1.2.apk)** · [Website](https://astvionstore.vercel.app)
+**[⬇️ Download Astvion v0.1.3 APK](https://github.com/saha-likhon/Astvion-Store/releases/download/v0.1.3/Astvion-Store-v0.1.3.apk)** · [Website](https://astvionstore.vercel.app)
 
 
 | | |
@@ -106,6 +128,7 @@ video downloaders, games, readers and more — including
 | **Website** | [astvionstore.vercel.app](https://astvionstore.vercel.app) |
 | **Requires** | Android 7.0 (API 24) or newer, phone |
 | **Price** | Free — no ads, no paid tier |
+| **SHA-256** | `4aa11d784c6de74b41b76fa01bad5505b0113abc259009b28fb986724488d844` |
 
 Download the APK, open it, and allow "Install unknown apps" for your browser
 or file manager once if Android asks.
